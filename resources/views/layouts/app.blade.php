@@ -11,34 +11,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
-    <header class="border-b border-emerald-100 bg-white">
+    <header class="border-b border-brand-800 bg-brand-700">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <a href="{{ route('storefront') }}" class="flex items-center gap-3">
+            <a href="{{ route('storefront') }}" class="flex items-center gap-3 rounded-lg bg-white px-2 py-1">
                 <img src="{{ asset('images/logo-pt-eahm.png') }}" alt="PT Ekonomi Aisyiyah Hasanah Makmur" class="h-12 w-auto max-w-[min(60vw,320px)] object-contain">
             </a>
-            <nav class="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-5">
-                <a href="{{ route('storefront.profile') }}" class="hover:text-brand-700">Profil</a>
-                <a href="{{ route('storefront.welcome') }}" class="hover:text-brand-700">Sambutan</a>
-                <a href="{{ route('storefront.products') }}" class="hover:text-brand-700">Produk</a>
-                <a href="{{ route('storefront.pic') }}" class="hover:text-brand-700">PIC Karesidenan</a>
+            <nav class="flex flex-wrap items-center gap-3 text-sm font-medium text-white sm:gap-5">
+                <a href="{{ route('storefront.profile') }}" class="hover:text-emerald-100">Profil</a>
+                <a href="{{ route('storefront.welcome') }}" class="hover:text-emerald-100">Sambutan</a>
+                <a href="{{ route('storefront.products') }}" class="hover:text-emerald-100">Produk</a>
+                <a href="{{ route('storefront.pic') }}" class="hover:text-emerald-100">PIC Karesidenan</a>
                 @auth
                     @if (auth()->user()->role === 'customer')
-                        <a href="{{ route('cart.index') }}" class="rounded-full border border-emerald-200 px-3 py-2 hover:bg-brand-50">Keranjang</a>
-                        <a href="{{ route('orders.index') }}" class="hover:text-brand-700">Pesanan</a>
+                        <a href="{{ route('cart.index') }}" class="rounded-full border border-white/40 px-3 py-2 hover:bg-brand-800">Keranjang</a>
+                        <a href="{{ route('orders.index') }}" class="hover:text-emerald-100">Pesanan</a>
                     @elseif (auth()->user()->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}" class="hover:text-brand-700">Dashboard Admin</a>
+                        <a href="{{ route('admin.dashboard') }}" class="hover:text-emerald-100">Dashboard Admin</a>
                     @elseif (auth()->user()->role === 'pic')
-                        <a href="{{ route('pic.dashboard') }}" class="hover:text-brand-700">Dashboard PIC</a>
+                        <a href="{{ route('pic.dashboard') }}" class="hover:text-emerald-100">Dashboard PIC</a>
                     @else
-                        <a href="{{ route('pimpinan.dashboard') }}" class="hover:text-brand-700">Dashboard Pimpinan</a>
+                        <a href="{{ route('pimpinan.dashboard') }}" class="hover:text-emerald-100">Dashboard Pimpinan</a>
                     @endif
-                    <span class="hidden text-slate-500 md:inline">{{ auth()->user()->name }}</span>
+                    <span class="hidden text-white/90 md:inline">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button class="rounded-full bg-slate-100 px-3 py-2 hover:bg-slate-200" type="submit">Keluar</button>
+                        <button class="rounded-full bg-white px-3 py-2 text-brand-800 hover:bg-emerald-50" type="submit">Keluar</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="hover:text-brand-700">Masuk</a>
+                    <a href="{{ route('login') }}" class="hover:text-emerald-100">Masuk</a>
                 @endauth
             </nav>
         </div>
